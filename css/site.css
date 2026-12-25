@@ -227,7 +227,7 @@ figcaption { font-family: var(--sans); font-size: 1rem; color: var(--ink-soft); 
 .brand img.face { width:56px; height:56px; border-radius:50%; flex:none; display:block; }
 
 /* Hazel-style photo header (23 Dec 2026) */
-.photo-hero { position:relative; background:#ffffff url('../img/hero-host.jpg') right center / auto 100% no-repeat; }
+.photo-hero { position:relative; background:#ffffff url('../img/hero-host.jpg?v=1798159820') right center / auto 100% no-repeat; }
 .photo-hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, #ffffff 0%, #ffffff 36%, rgba(255,255,255,.8) 46%, rgba(255,255,255,0) 56%); pointer-events:none; }
 .photo-hero > .wrap { position:relative; min-height:560px; align-items:center; }
 .photo-hero .hero-side { visibility:hidden; }
@@ -265,3 +265,33 @@ figcaption { font-family: var(--sans); font-size: 1rem; color: var(--ink-soft); 
   .hero { padding-top: 1.2rem !important; }
   main img:not(.face):not(.hero-photo-m):not(.cover) { max-height: 320px; object-fit: cover; }
 }
+
+/* ===== New header picture (25 Dec 2026) ===== */
+@media (min-width: 1024px) {
+  .photo-hero::before { background: linear-gradient(90deg, #ffffff 0%, #ffffff 26%, rgba(255,255,255,.72) 36%, rgba(255,255,255,0) 46%); }
+  .photo-hero .wrap > div:first-child { max-width: 480px; }
+}
+/* laptops: picture sized by screen width so the words never sit on her hands or the books */
+@media (min-width: 1024px) and (max-width: 1599px) {
+  .hero.photo-hero { padding: 0; background-size: 86vw auto; background-position: right bottom; }
+  .photo-hero > .wrap { min-height: 48vw; padding-top: 0; padding-bottom: 0; }
+  .photo-hero .wrap > div:first-child { max-width: calc(45vw - max(36px, (100vw - 1080px) / 2)); }
+}
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .photo-hero h1 { font-size: 1.7rem; margin-bottom: .4em; }
+  .photo-hero .pre { font-size: 1rem; margin-bottom: .5rem; }
+  .photo-hero .lede { font-size: 1.06rem; line-height: 1.45; }
+  .photo-hero .hero-actions { margin-top: 1rem; }
+  .photo-hero .hero-actions .alt { margin-top: .7rem; font-size: 1rem; }
+}
+/* tablets: words first, picture below, as on phones */
+@media (min-width: 901px) and (max-width: 1023px) {
+  .photo-hero { background-image: none; }
+  .photo-hero::before { display: none; }
+  .photo-hero > .wrap { min-height: 0; display: block; }
+  .photo-hero .hero-side { display: none; }
+  .photo-hero .wrap > div:first-child { max-width: none; }
+  .photo-hero .hero-photo-m { display: block; width: 100%; height: auto; margin-top: 1.4rem; border-radius: 6px; }
+}
+/* phone: the menu scrolls inside its own row, the page itself does not slide sideways */
+@media (max-width: 760px) { .mast nav { min-width: 0; max-width: 100%; } }
