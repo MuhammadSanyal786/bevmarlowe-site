@@ -298,3 +298,4 @@ figcaption { font-family: var(--sans); font-size: 1rem; color: var(--ink-soft); 
 
 /* light pictures, added when publishing */
 picture { display: contents; }
+picture > source { display: none; }
