@@ -227,7 +227,7 @@ figcaption { font-family: var(--sans); font-size: 1rem; color: var(--ink-soft); 
 .brand img.face { width:56px; height:56px; border-radius:50%; flex:none; display:block; }
 
 /* Hazel-style photo header (23 Dec 2026) */
-.photo-hero { position:relative; background:#ffffff url('../img/hero-host.jpg?v=1798159820') right center / auto 100% no-repeat; }
+.photo-hero { position:relative; background:#ffffff url('../img/hero-host.jpg?v=52b71d28') right center / auto 100% no-repeat; background-image: image-set(url('../img/w/hero-host-1672.webp?v=28aab3cf') type('image/webp'), url('../img/hero-host.jpg?v=52b71d28') type('image/jpeg')); }
 .photo-hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg, #ffffff 0%, #ffffff 36%, rgba(255,255,255,.8) 46%, rgba(255,255,255,0) 56%); pointer-events:none; }
 .photo-hero > .wrap { position:relative; min-height:560px; align-items:center; }
 .photo-hero .hero-side { visibility:hidden; }
@@ -295,3 +295,6 @@ figcaption { font-family: var(--sans); font-size: 1rem; color: var(--ink-soft); 
 }
 /* phone: the menu scrolls inside its own row, the page itself does not slide sideways */
 @media (max-width: 760px) { .mast nav { min-width: 0; max-width: 100%; } }
+
+/* light pictures, added when publishing */
+picture { display: contents; }
